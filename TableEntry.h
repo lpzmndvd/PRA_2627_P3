@@ -1,5 +1,5 @@
-#ifndef TABLEENTRY.H
-#define TABLEENTRY.H
+#ifndef TABLEENTRY_H
+
 
 #include<string>
 #include<ostream>
@@ -26,7 +26,7 @@ class TableEntry {
 		friend bool operator!=(const TableEntry<V> &te1, const TableEntry<V> &te2){
                    return te1.key!=te2.key;
                 }
-		friend std::ostream& operator<<(std::ostream &out, TableEntry<V> &te){
+		friend std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te){
                    out << "Clave =>  " <<  te.key << "Valor => " << te.value << std::endl;
                    return out;
 		}

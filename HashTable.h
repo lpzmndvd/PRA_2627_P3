@@ -23,22 +23,26 @@ class HashTable: public Dict<V> {
 	   max = size;
 	}
 
-	int capacity(){
-	   return max;
+	int capacity() const {
+   	   return max;
+	}
+
+	int entries () override {
+	   return n;
 	}
 
 	V operator[](std::string key){
-	   this->search(key);
+	   return search(key);
 	}
 
 	friend std::ostream& operator<<(std::ostream &out, const HashTable<V> &th){
-	   for(int i=0; i<capacity(); i++){
-	      out << "Posición " << i << ":" << th[i] << endl;
+	   for(int i=0; i<th.capacity(); i++){
+	      out << "Posición " << i << ":" << th.table[i] << endl;
 	   }
 	   return out;
 	}
 
-	void insert(std::string key, V data){
+	void insert(std::string key, V data) override {
 	   TableEntry<V> entry(key, data);
 	   int pos = h(key);
 	   int idx = table[pos].search(TableEntry<V>(key));
@@ -49,7 +53,7 @@ class HashTable: public Dict<V> {
 	   n++;
 	}
 
-	void search(std::string key){
+	V search(std::string key) override {
 	  int pos = h(key);
           int idx = table[pos].search(TableEntry<V>(key));
           if(idx == -1){
@@ -58,8 +62,14 @@ class HashTable: public Dict<V> {
           return table[pos].get(idx).value;
 	}
 
-	void remove(std::string key){
+	V remove(std::string key) override {
 	   int pos = h(key);
+	   int idx = table[pos].search(TableEntry<V>(key));
+           if(idx == -1){
+             throw std::runtime_error("No se encuentra la Clave a eliminar");
+           }
+	   TableEntry<V> entry = table[pos].remove(idx);
+	   return entry.value;
 	}
 
 	~HashTable(){

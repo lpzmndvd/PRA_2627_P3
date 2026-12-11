@@ -80,11 +80,11 @@ class ListLinked : public List<T> {
 			eliminado=aux->data;
                        	aux = aux->next;
 			if(pos==0){
-				delete[] praux;
+				delete praux;
                                 first = aux;
                         }
 			else{
-		      		delete[] praux->next;
+		      		delete praux->next;
 				praux->next=aux;
 			}
                         n--;
@@ -93,7 +93,7 @@ class ListLinked : public List<T> {
                 }
 
 
-                T get(int pos) override{
+                T get(int pos) const override{
                         if (pos<0 || pos>=this->size()){
                                 throw out_of_range("Posición fuera de rango");
 			}
@@ -118,7 +118,7 @@ class ListLinked : public List<T> {
                 bool empty() override{
                         return (n==0)? true : false;
                 }
-                int size() override{
+                int size() const override{
                         return n;
                 }
 
@@ -136,7 +136,7 @@ class ListLinked : public List<T> {
 
                 }
 
-		friend std::ostream& operator<<(std::ostream &out, ListLinked<T> &list){
+		friend std::ostream& operator<<(std::ostream &out, const ListLinked<T> &list){
                         out << "List => [ ";
                         for(int i=0; i<list.size(); i++){
                                 out << list.get(i) << " ";
@@ -148,13 +148,13 @@ class ListLinked : public List<T> {
 
 	~ListLinked(){
 		Node<T>* aux=first;
-		for(int i=0; i<this->size(); i++){
+		while(first != nullptr){
 			aux=first->next;
-			delete[] first;
+			delete first;
 			first=aux;
 		}
 	}
 
 };
 
-#endif LIST_LINKED_H
+#endif // LIST_LINKED_H
