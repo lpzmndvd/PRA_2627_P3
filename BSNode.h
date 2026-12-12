@@ -11,6 +11,7 @@ class BSNode {
 		BSNode<T>* right;
 
 		BSNode(T elem, BSNode<T>* left=nullptr, BSNode<T>* right=nullptr){
+		   this->elem=elem;
 		   this->left=left;
 		   this->right=right;
 		}
