@@ -12,9 +12,11 @@ class TableEntry {
 
 		TableEntry(){
 		   key="";
+		   value = V();
 		}
 		TableEntry(std::string newkey){
                    key=newkey;
+		   value = V();
                 }
 		TableEntry(std::string newkey, V nvalue){
                    key=newkey;
@@ -30,7 +32,12 @@ class TableEntry {
                    out << "Clave =>  " <<  te.key << "Valor => " << te.value << std::endl;
                    return out;
 		}
-
+		friend bool operator<(const TableEntry<V> &te1, const TableEntry<V> &te2){
+		   return te1.key<te2.key;
+		}
+		friend bool operator>(const TableEntry<V> &te1, const TableEntry<V> &te2){
+		   return te1.key>te2.key;
+		}
 
 
 };

@@ -9,6 +9,10 @@ bin/testBSTree: BSTree.h BSNode.h testBSTree.cpp
 	mkdir -p bin
 	g++ -o bin/testBSTree testBSTree.cpp
 
+bin/testBSTreeDict: Dict.h BSTree.h BSTreeDict.h BSNode.h testBSTreeDict.cpp TableEntry.h
+	mkdir -p bin
+	g++ -o bin/testBSTreeDict testBSTreeDict.cpp
+
 
 clean:
 	rm -rf *.o *.gch *.pch bin
