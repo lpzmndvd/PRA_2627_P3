@@ -12,8 +12,8 @@ class HashTable: public Dict<V> {
 
     private:
         int n;
-	int max;
-	ListLinked<TableEntry<V>>* table;
+		int max;
+		ListLinked<TableEntry<V>>* table;
 
     public:
         
@@ -72,6 +72,38 @@ class HashTable: public Dict<V> {
 	   return entry.value;
 	}
 
+	//Nuevas funciones para realizar la búsqueda del máximo y mínimo. modificando el máximo y mínimo por referencia
+
+	bool maxEntry(std::string& maxKey, V& maxVal) {
+    	bool found = false;
+    	for (int i = 0; i < max; i++) {
+        	for (int j = 0; j < table[i].size(); j++) {
+            	TableEntry<V> e = table[i].get(j);
+            	if (!found || e.value > maxVal) {
+                	maxKey = e.key;
+                	maxVal = e.value;
+                	found = true;
+            	}
+        	}
+    	}
+    	return found;
+	}
+
+	bool minEntry(std::string& minKey, V& minVal) {
+    	bool found = false;
+		for (int i = 0; i < max; i++) {
+   	    	for (int j = 0; j < table[i].size(); j++) {
+    	        TableEntry<V> e = table[i].get(j);
+    	        if (!found || e.value < minVal) {   // < en lugar de >
+    	            minKey = e.key;
+    	            minVal = e.value;
+    	            found = true;
+    	        }
+    	    }
+    	}
+    	return found;
+	}
+
 	~HashTable(){
 	   delete[] table;
 	}
@@ -80,7 +112,7 @@ class HashTable: public Dict<V> {
 
 	int h(std::string key){
 	   int suma = 0;
-	   for(int i = 0; i < key.size(); i++){
+	   for(size_t i = 0; i < key.size(); i++){
 	      suma += int(key.at(i));
 	   }
 	   return suma%max;

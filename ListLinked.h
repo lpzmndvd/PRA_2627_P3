@@ -38,10 +38,10 @@ class ListLinked : public List<T> {
                         }
 			if(pos==0){
 				if(n!=0){
-				   first = new Node(e,first);
+				   first = new Node<T>(e,first);
 				}
 				else{
-				   first = new Node(e);
+				   first = new Node<T>(e);
 				}
 			}
 			else{
@@ -52,7 +52,7 @@ class ListLinked : public List<T> {
                                    praux=aux;
 			   	   aux=aux->next;
                            }
-                           praux->next = new Node(e, aux);
+                           praux->next = new Node<T>(e, aux);
 			   //aux=new Node(e, aux);
 			}
                         n++;
@@ -105,7 +105,6 @@ class ListLinked : public List<T> {
                 }
                 int search(T e) override{
 			Node<T>* aux=first;
-			int pos=0;
                         for(int i=0; i<this->size(); i++){
 				if(aux->data==e){
 					return i;
